@@ -482,7 +482,8 @@ Ejemplo Practico:
 
 
 
-<img width="1031" height="71" alt="Captura de pantalla 2026-12-15 180934" src="https://github.com/user-attachments/assets/e50f4bb7-01cd-41ae-89a3-7e7360a04995" />
+<img width="623" height="122" alt="Captura de pantalla 2026-12-15 180553" src="https://github.com/user-attachments/assets/26ce2aca-884c-4de4-801b-a2bc23e2a2d6" />
+
 
 
 
