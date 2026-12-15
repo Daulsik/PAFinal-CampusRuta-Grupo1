@@ -6,7 +6,7 @@ import pilacola.Solicitud;
  * ACTIVIDAD 5 - Algoritmo recursivo de ordenamiento (Merge Sort).
  * RESPONSABLE: [Mucho Mamani Richard].
  *
-/**
+**
  * Ordenamiento recursivo Merge Sort para CampusRuta.
 */
 
