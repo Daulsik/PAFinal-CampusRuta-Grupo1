@@ -2,31 +2,48 @@ package recursividad;
 
 /**
  * ACTIVIDAD 5 - Operación recursiva vinculada al problema.
- * RESPONSABLE: [NOMBRE DEL INTEGRANTE DE A5].
+ * RESPONSABLE: [Mucho Mamani Richard].
  *
- * *** ESQUELETO VACÍO: implementa el método de forma RECURSIVA (sin bucles). ***
- * NO CAMBIES LA FIRMA pública: Main la usa. Mientras lance UnsupportedOperationException,
- * Main avisa "aún no está implementado" y sigue funcionando.
+**
+ * Recursividad aplicada al proyecto CampusRuta.
  *
- * Qué pide el PDF para esta actividad:
- *   - marcar con comentarios el CASO BASE y la LLAMADA RECURSIVA;
- *   - explicar cómo funciona y mostrar el árbol de llamadas de un ejemplo pequeño.
+ * Calcula la distancia total de una ruta sumando
+ * las distancias entre ambientes consecutivos.
  */
+
 public final class Recursion {
 
     private Recursion() { }
 
     /**
-     * Suma de las distancias entre paradas consecutivas, desde la posición i hasta el final.
+     * Suma las distancias entre paradas consecutivas,
+     * desde la posición i hasta el final.
      *
-     * @param ids        ids de los ambientes de la ruta, en orden
-     * @param distancias matriz de distancias en metros (distancias[a][b] > 0 si hay pasillo)
-     * @param i          posición desde la que se suma (la primera llamada usa 0)
-     * @return metros totales; 0 si hay una sola parada o ninguna
+     * @param ids        ids de los ambientes de la ruta
+     * @param distancias matriz de distancias en metros
+     * @param i          posición desde la que se suma
+     * @return metros totales del recorrido
      */
-    public static int distanciaTotal(int[] ids, int[][] distancias, int i) {
-        // TODO(A5): CASO BASE: no quedan tramos desde la posición i.
-        //           LLAMADA RECURSIVA: tramo i -> i+1 más distanciaTotal(ids, distancias, i + 1).
-        throw new UnsupportedOperationException("A5: distanciaTotal");
+    public static int distanciaTotal(
+            int[] ids, int[][] distancias, int i) {
+
+        // CASO BASE:
+        // Si se llegó al último ambiente, no quedan
+        // más tramos por recorrer.
+        if (ids == null || distancias == null
+                || i >= ids.length - 1) {
+            return 0;
+        }
+
+        // Obtener la distancia entre el ambiente actual
+        // y el siguiente ambiente de la ruta.
+        int distanciaActual =
+                distancias[ids[i]][ids[i + 1]];
+
+        // LLAMADA RECURSIVA:
+        // Sumar la distancia actual con las distancias
+        // de los siguientes ambientes.
+        return distanciaActual
+                + distanciaTotal(ids, distancias, i + 1);
     }
 }
