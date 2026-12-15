@@ -551,6 +551,19 @@ Vector ordenado:
 
 [1, 1, 1, 2, 2, 3, 3, 3]
 
+El algoritmo es estable: cuando dos solicitudes tienen la misma prioridad, conserva su orden original de llegada. Además, trabaja sobre una copia del vector para no modificar los datos originales.
+
+Complejidad del algoritmo
+
+La complejidad temporal de Merge Sort es:
+
+O(n log n)
+
+Esto se debe a que el vector se divide en aproximadamente log n niveles y en cada nivel se procesan los n elementos durante la combinación.
+
+La complejidad espacial es O(n) debido al arreglo auxiliar utilizado para combinar los elementos.
+
+
 
 
 
