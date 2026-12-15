@@ -457,7 +457,35 @@ public class Actividad3 {
 
 <!-- Debe quedar escrito: el caso base y la llamada recursiva de cada algoritmo, señalados también con comentarios CASO BASE y LLAMADA RECURSIVA en el código; el árbol de llamadas de un ejemplo pequeño (por ejemplo, un vector de 8 elementos) como captura o diagrama. -->
 
-- Operación recursiva del problema (distancia total del itinerario): caso base [TEXTO]; llamada recursiva [TEXTO]
+- Operación recursiva del problema
+
+En el proyecto CampusRuta: Sistema inteligente de rutas, atención y recomendación en el campus, se implementan dos algoritmos recursivos que permiten resolver problemas relacionados con el recorrido de los estudiantes y la gestión de solicitudes de atención.  
+
+El primero permite calcular la distancia total de una ruta entre los ambientes del campus. El segundo utiliza el algoritmo Merge Sort para ordenar las solicitudes según su prioridad, conservando el orden de llegada cuando tienen la misma prioridad. 
+
+
+1- Recursiva 
+
+Descripción: 
+
+CampusRuta implementa una operación recursiva mediante el método distanciaTotal(), perteneciente a la clase Recursion.java. Su finalidad es calcular la distancia total que recorrerá un estudiante desde su ubicación actual hasta el ambiente recomendado. 
+
+El método distanciaTotal() permite calcular cuántos metros recorrerá un estudiante desde su ubicación actual hasta el ambiente recomendado por CampusRuta. 
+
+Su funcionamiento consiste en sumar la distancia entre dos ambientes consecutivos y volver a llamar al mismo método para calcular los siguientes tramos. 
+
+Caso base: Cuando se llega al último ambiente de la ruta, devuelve 0 porque ya no existen más distancias que sumar. 
+
+Llamada recursiva: Suma la distancia del tramo actual con el resultado de la siguiente llamada, incrementando la posición i en uno. 
+
+Ejemplo Practico: 
+
+![Uploading Captura de pantalla 2026-12-15 180553.png…]()
+
+
+
+
+
 - Merge Sort: caso base [TEXTO]; llamada recursiva [TEXTO]; complejidad O(n log n)
 - Ejemplo de árbol de llamadas: [CAPTURA O DIAGRAMA EN docs/capturas/]
 
