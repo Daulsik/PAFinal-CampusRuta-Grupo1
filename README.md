@@ -481,6 +481,7 @@ Llamada recursiva: Suma la distancia del tramo actual con el resultado de la sig
 Ejemplo Practico: 
 
 
+
 <img width="1031" height="71" alt="Captura de pantalla 2026-12-15 180934" src="https://github.com/user-attachments/assets/e50f4bb7-01cd-41ae-89a3-7e7360a04995" />
 
 
