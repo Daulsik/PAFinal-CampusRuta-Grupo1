@@ -71,7 +71,7 @@ Evaluación Integral Final · Algoritmo y Estructura de Datos Basados en Intelig
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Huamancha Perez, Jose Jossimar | [@Daulsik](https://github.com/Daulsik) | Coordinación, repositorio e integración | A1, A8 | `README.md`, `src/Main.java`, `src/datos/` | [QUÉ HIZO] |
 | 2 | Valdiviezo Castillo, Gabriel Sebastian | [@ToxicValdo](https://github.com/ToxicValdo) | Grafos y búsqueda | A6 | `src/grafos/` | [QUÉ HIZO] |
-| 3 | Paco Becerra, Juan Steve | [@XEPHAROS] | Estructuras lineales dinámicas  | A3 | `src/pilacola/`, `src/recursividad/` | [QUÉ HIZO] |
+| 3 | Paco Becerra, Juan Steve | @XEPHAROS | Estructuras lineales dinámicas  | A3 | `src/pilacola/`, `src/recursividad/` | [QUÉ HIZO] |
 | 4 | Mora Mendieta, Marvin | [@moramendieta1208](https://github.com/moramendieta1208) | Estructuras lineales | A2, A3 | `src/lineales/` | [QUÉ HIZO] |
 | 5 | Mucho Mamani, Richard | [@RichardMucho](https://github.com/RichardMucho) | Árbol de decisión, evidencias y video | A7 | `src/decision/`, `docs/capturas/` | [QUÉ HIZO] |
 
