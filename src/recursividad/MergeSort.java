@@ -6,26 +6,105 @@ import pilacola.Solicitud;
  * ACTIVIDAD 5 - Algoritmo recursivo de ordenamiento (Merge Sort).
  * RESPONSABLE: [NOMBRE DEL INTEGRANTE DE A5].
  *
- * *** ESQUELETO VACÍO: implementa Merge Sort propio (dividir, ordenar cada mitad de forma
- * recursiva y combinar), sin Arrays.sort ni Collections.sort. ***
- * NO CAMBIES LA FIRMA pública: Main la usa. Mientras lance UnsupportedOperationException,
- * Main avisa "aún no está implementado" y sigue funcionando.
+/**
+ * Ordenamiento recursivo Merge Sort para CampusRuta.
  *
- * Qué pide el PDF para esta actividad:
- *   - marcar con comentarios el CASO BASE y la LLAMADA RECURSIVA;
- *   - complejidad O(n log n) y el árbol de llamadas de un ejemplo pequeño (por ejemplo, 8 elementos).
+ * Devuelve una COPIA ordenada por prioridad
+ * (1 = alta primero).
+ * Es estable y no modifica el arreglo original.
  */
+
 public final class MergeSort {
 
     private MergeSort() { }
 
+    public static Solicitud[] ordenarPorPrioridad(
+            Solicitud[] solicitudes) {
+
+        // Verificar si el arreglo es nulo
+        if (solicitudes == null) {
+            return null;
+        }
+
+        // Crear una copia para conservar el arreglo original
+        Solicitud[] copia = solicitudes.clone();
+
+        // Ordenar la copia utilizando Merge Sort
+        ordenarRecursivo(copia, 0, copia.length - 1);
+
+        return copia;
+    }
+
     /**
-     * Devuelve una COPIA ordenada por prioridad (1 = alta primero).
-     * Debe ser ESTABLE: a igual prioridad se conserva el orden de llegada.
-     * No debe modificar el arreglo original.
+     * Divide y ordena recursivamente el arreglo.
      */
-    public static Solicitud[] ordenarPorPrioridad(Solicitud[] solicitudes) {
-        // TODO(A5): copiar el arreglo y ordenar la copia con Merge Sort recursivo.
-        throw new UnsupportedOperationException("A5: ordenarPorPrioridad");
+    private static void ordenarRecursivo(
+            Solicitud[] arreglo, int inicio, int fin) {
+
+        // CASO BASE:
+        // Si existe un solo elemento o ninguno,
+        // ya se encuentra ordenado.
+        if (inicio >= fin) {
+            return;
+        }
+
+        // Dividir el arreglo en dos mitades
+        int medio = inicio + (fin - inicio) / 2;
+
+        // LLAMADAS RECURSIVAS:
+        // Ordenar la primera mitad
+        ordenarRecursivo(arreglo, inicio, medio);
+
+        // Ordenar la segunda mitad
+        ordenarRecursivo(arreglo, medio + 1, fin);
+
+        // Combinar las dos mitades ordenadas
+        combinar(arreglo, inicio, medio, fin);
+    }
+
+    /**
+     * Combina las dos mitades según la prioridad.
+     */
+    private static void combinar(
+            Solicitud[] arreglo, int inicio,
+            int medio, int fin) {
+
+        Solicitud[] temporal =
+                new Solicitud[fin - inicio + 1];
+
+        int i = inicio;
+        int j = medio + 1;
+        int k = 0;
+
+        // Comparar las prioridades de ambas mitades
+        while (i <= medio && j <= fin) {
+
+            if (arreglo[i].getPrioridad()
+                    <= arreglo[j].getPrioridad()) {
+
+                // El <= garantiza estabilidad:
+                // ante empate se conserva el orden original.
+                temporal[k++] = arreglo[i++];
+
+            } else {
+
+                temporal[k++] = arreglo[j++];
+            }
+        }
+
+        // Copiar los elementos restantes de la primera mitad
+        while (i <= medio) {
+            temporal[k++] = arreglo[i++];
+        }
+
+        // Copiar los elementos restantes de la segunda mitad
+        while (j <= fin) {
+            temporal[k++] = arreglo[j++];
+        }
+
+        // Copiar los elementos ordenados al arreglo original
+        for (int x = 0; x < temporal.length; x++) {
+            arreglo[inicio + x] = temporal[x];
+        }
     }
 }
