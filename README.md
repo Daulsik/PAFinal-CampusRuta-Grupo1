@@ -226,7 +226,7 @@ La descripción completa está en la [sección 2](#2-descripción-del-problema-a
 
 ### A5. Recursividad y ordenamiento recursivo
 
-**Responsable:** Paco Becerra, Juan Steve · **Archivos:** `src/recursividad/Recursion.java`, `src/recursividad/MergeSort.java`
+**Responsable:** Mucho Mamani, Richard · **Archivos:** `src/recursividad/Recursion.java`, `src/recursividad/MergeSort.java`
 
 <!-- Debe quedar escrito: el caso base y la llamada recursiva de cada algoritmo, señalados también con comentarios CASO BASE y LLAMADA RECURSIVA en el código; el árbol de llamadas de un ejemplo pequeño (por ejemplo, un vector de 8 elementos) como captura o diagrama. -->
 
