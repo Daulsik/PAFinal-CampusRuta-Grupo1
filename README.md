@@ -57,7 +57,7 @@ Evaluación Integral Final · Algoritmo y Estructura de Datos Basados en Intelig
 | 2 | Valdiviezo Castillo, Gabriel Sebastian | [@ToxicValdo](https://github.com/ToxicValdo) | Grafos y búsqueda | A6 | `src/grafos/` | [QUÉ HIZO] |
 | 3 | Paco Becerra, Juan Steve | [@XEPHAROS](https://github.com/XEPHAROS) | Estructuras lineales dinámicas  | A3 | `src/pilacola/`, `src/recursividad/` | [QUÉ HIZO] |
 | 4 | Mora Mendieta, Marvin | [@moramendieta1208](https://github.com/moramendieta1208) | Estructuras lineales | A2, A3 | `src/lineales/` | [QUÉ HIZO] |
-| 5 | Mucho Mamani, Richard | [@RichardMucho](https://github.com/RichardMucho) | Árbol de decisión, evidencias y video | A7 | `src/decision/`, `docs/capturas/` | [QUÉ HIZO] |
+| 5 | Mucho Mamani, Richard | [@RichardMucho](https://github.com/RichardMucho) | Árbol de decisión, evidencias y video | A5 | `src/decision/`, `docs/capturas/` | [QUÉ HIZO] |
 
 Cada integrante revisó y ejecutó el código de al menos otro compañero (revisión cruzada): [QUIÉN REVISÓ A QUIÉN].
 
