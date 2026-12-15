@@ -489,6 +489,7 @@ El cálculo recursivo sería:
 
 120 + 80 + 60 = 260 metros 
 
+- Merge Sort: caso base, llamada recursiva 
 
 2- Merge Sort
 
@@ -518,6 +519,7 @@ El algoritmo Merge Sort utiliza la técnica de divide y vencerás para ordenar l
 
 4- Combinación: El método combinar() compara las prioridades y construye una lista ordenada. 
 
+- Ejemplo de árbol de llamadas
 
 Árbol de llamadas recursivas
 
@@ -553,8 +555,8 @@ Vector ordenado:
 
 
 
-- Merge Sort: caso base [TEXTO]; llamada recursiva [TEXTO]; complejidad O(n log n)
-- Ejemplo de árbol de llamadas: [CAPTURA O DIAGRAMA EN docs/capturas/]
+
+
 
 ### A6. Grafos y búsqueda
 
