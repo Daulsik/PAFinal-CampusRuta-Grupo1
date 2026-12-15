@@ -1,0 +1,12 @@
+# Archivos compilados y de entorno: NO se suben al repositorio
+out/
+bin/
+*.class
+fuentes.txt
+
+# Editores
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
