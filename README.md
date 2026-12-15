@@ -448,10 +448,3 @@ Todo el código fue leído, ejecutado y entendido por el equipo, y cada integran
 
 ---
 
-## 15. Referencias
-
-- Goodrich, M. T., Tamassia, R., & Goldwasser, M. H. (2014). *Data structures and algorithms in Java* (6th ed.). Wiley.
-- Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C. (2022). *Introduction to algorithms* (4th ed.). MIT Press.
-- Sedgewick, R., & Wayne, K. (2011). *Algorithms* (4th ed.). Addison-Wesley.
-- Russell, S., & Norvig, P. (2021). *Artificial intelligence: A modern approach*. Pearson.
-- Material de las sesiones 1 a 15 del curso (presentaciones del docente).
