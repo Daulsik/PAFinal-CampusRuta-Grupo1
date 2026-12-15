@@ -247,7 +247,7 @@ La descripción completa está en la [sección 2](#2-descripción-del-problema-a
 
 ### A7. Árbol de decisión (IA básica)
 
-**Responsable:** Mucho Mamani, Richard · **Archivos:** `src/decision/ArbolDecision.java`
+**Responsable:** - · **Archivos:** `src/decision/ArbolDecision.java`
 
 <!-- Debe quedar escrito: diagrama del árbol (nodos de decisión, ramas, hojas); qué decisión produce dentro del sistema; relación con la IA básica del sílabo (IA simbólica, árboles de decisión, interpretabilidad); límites frente a machine learning. Opcional: entropía y ganancia de información para justificar el orden de las preguntas. -->
 
