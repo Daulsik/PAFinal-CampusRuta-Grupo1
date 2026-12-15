@@ -23,7 +23,7 @@ Evaluación Integral Final · Algoritmo y Estructura de Datos Basados en Intelig
 | Institución | ISIL |
 | Programa / Carrera | [PROGRAMA O CARRERA] |
 | Curso | Algoritmo y Estructura de Datos Basados en Inteligencia Artificial |
-| Código / Sección | [CÓDIGO] / [SECCIÓN] |
+| NRC | 4682 |
 | Docente | Wilder Julio Espinoza Bravo |
 | Fecha de entrega | Martes 15 de diciembre de 2026 (cierre en la plataforma: 23:59) |
 | Sustentación | [FECHA Y MODALIDAD DE LA SUSTENTACIÓN] (15 minutos de exposición + 5 de preguntas) |
@@ -54,7 +54,7 @@ Evaluación Integral Final · Algoritmo y Estructura de Datos Basados en Intelig
 | N° | Nombre completo | Usuario de GitHub | Rol | Actividades | Archivos principales | Aporte en una o dos líneas |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Huamancha Perez, Jose Jossimar | [@Daulsik](https://github.com/Daulsik) | Coordinación, repositorio e integración | A1, A8 | `README.md`, `src/Main.java`, `src/datos/` | [QUÉ HIZO] |
-| 2 | Valdiviezo Castillo, Gabriel Sebastian | [@ToxicValdo](https://github.com/ToxicValdo) | Grafos y búsqueda | A6 | `src/grafos/` | [QUÉ HIZO] |
+| 2 | Valdiviezo Castillo, Gabriel Sebastian | [@ToxicValdo](https://github.com/ToxicValdo) | FIFO y LIFO | A4 | `src/pilacola` | Explicar y Justificar el uso de FIFO y LIFO |
 | 3 | Paco Becerra, Juan Steve | [@XEPHAROS](https://github.com/XEPHAROS) | Estructuras lineales dinámicas  | A3 | `src/pilacola/`, `src/recursividad/` | [QUÉ HIZO] |
 | 4 | Mora Mendieta, Marvin | [@moramendieta1208](https://github.com/moramendieta1208) | Estructuras lineales | A2, A3 | `src/lineales/` | [QUÉ HIZO] |
 | 5 | Mucho Mamani, Richard | [@RichardMucho](https://github.com/RichardMucho) | Recursividad y Ordenamiento Recursivo| A5 | `src/recursividad/`, `docs/capturas/` | [QUÉ HIZO] |
@@ -444,7 +444,7 @@ public class Actividad3 {
 
 ### A4. Estructuras LIFO y FIFO (pila y cola)
 
-**Responsable:** Paco Becerra, Juan Steve · **Archivos:** `src/pilacola/Pila.java`, `src/pilacola/Cola.java`
+**Responsable:** Valdiviezo Castillo, Gabriel Sebastian · **Archivos:** `src/pilacola/Pila.java`, `src/pilacola/Cola.java`
 
 <!-- Debe quedar escrito: por qué pila en el historial y por qué cola en las solicitudes (el PDF exige explicar por qué una y no la otra en cada escenario); cómo se controla pila o cola vacía; si se implementaron con vector o con nodos. -->
 
