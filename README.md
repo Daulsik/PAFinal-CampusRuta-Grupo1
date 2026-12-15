@@ -480,7 +480,7 @@ Llamada recursiva: Suma la distancia del tramo actual con el resultado de la sig
 
 Ejemplo Practico: 
 
-![Uploading Captura de pantalla 2026-12-15 180553.png…]()
+    ![Uploading Captura de pantalla 2026-12-15 180553.png…]()
 
 
 
