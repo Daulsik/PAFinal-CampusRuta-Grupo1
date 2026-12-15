@@ -440,6 +440,7 @@ public class Actividad3 {
     }
 }
 ```
+</details>
 
 ### A4. Estructuras LIFO y FIFO (pila y cola)
 
