@@ -562,23 +562,55 @@ O(n log n)
 Esto se debe a que el vector se divide en aproximadamente log n niveles y en cada nivel se procesan los n elementos durante la combinación.
 
 La complejidad espacial es O(n) debido al arreglo auxiliar utilizado para combinar los elementos.
-
-
-
-
-
-
-
 ### A6. Grafos y búsqueda
 
-**Responsable:** Valdiviezo Castillo, Gabriel Sebastian · **Archivos:** `src/grafos/Grafo.java`
+**Responsable:** Marvin Mora Mendieta · **Archivos:** `src/grafos/Grafo.java`
 
-<!-- Debe quedar escrito: representación elegida y por qué; lógica de BFS y de A* (f(n) = g(n) + h(n), heurística y por qué es admisible); para qué sirve el resultado. Caso de comparación recomendado: Auditorio a Laboratorio de sistemas (A* debe dar 145 m). -->
+- **Representación del grafo:** El campus se modela como un grafo no dirigido y
+  ponderado. Cada ambiente es un vértice (9 en total) y cada pasillo directo es
+  una arista (13 en total) cuyo peso son los metros del pasillo. Se eligió una
+  **lista de adyacencia** (un `ArrayList` de aristas por cada vértice) y no la
+  matriz de 9 × 9. Con 13 pasillos de los 36 pares posibles, el grafo es
+  disperso. La lista usa O(V + E) de espacio, frente a O(V²) de la matriz, y
+  recorrer los vecinos de un ambiente cuesta solo su grado, no 9 posiciones. La
+  lista se construye una sola vez a partir de la matriz de distancias de
+  `DatosCampus` (la entrada distancias[i][j] > 0 es un pasillo).
 
-- Representación del grafo: [TEXTO]
-- BFS: [LÓGICA]
-- A*: f(n) = g(n) + h(n), con h igual a la distancia euclidiana entre las coordenadas de los ambientes. Es admisible porque cada pasillo mide al menos lo que mide la línea recta entre sus extremos.
-- Utilidad del resultado: [TEXTO]
+- **BFS (búsqueda en anchura):** Usa una cola FIFO. Se encola el origen y se
+  marca como visitado. Luego se desencola un ambiente, se visitan sus vecinos
+  no visitados, se guarda de quién llegó cada uno (arreglo `padre[]`) y se
+  encolan. Como explora por niveles, el primer momento en que llega al destino
+  es con el **menor número de tramos**. La ruta se reconstruye siguiendo `padre[]`
+  desde el destino hasta el origen. BFS ignora los metros, por eso puede
+  devolver una ruta con pocos tramos pero más larga en distancia.
+  Complejidad: O(V + E).
+
+- **A\*:** f(n) = g(n) + h(n), donde g(n) es la distancia real acumulada en metros
+  desde el origen hasta n, y h(n) es la distancia euclidiana en línea recta
+  entre las coordenadas (x, y) de n y las del destino. Usa una cola de
+  prioridad ordenada por f(n). En cada paso expande el ambiente con menor f,
+  y si encuentra un camino mejor a un vecino, actualiza su g y su padre. Se
+  detiene al sacar el destino de la cola. Es admisible porque cada pasillo mide
+  al menos lo que mide la línea recta entre sus extremos, así que h nunca
+  sobreestima el costo real y A* devuelve la ruta de **menor distancia**,
+  explorando menos nodos que un recorrido sin heurística.
+  Complejidad: depende de la heurística; en el peor caso O(E log V).
+
+- **Utilidad del resultado:** La ruta es el recorrido que se entrega al estudiante
+  hacia el ambiente recomendado por el árbol de decisión (A7). El resultado
+  (lista de ambientes, tramos y metros) alimenta la lista doble del itinerario
+  (A3), y la distancia total se verifica con la función recursiva (A5). BFS
+  responde "¿cuál es el camino con menos cambios de pasillo?" y A*
+  "¿cuál es el camino más corto en metros?", y el sistema muestra ambos.
+  Caso de comparación: de Auditorio a Laboratorio de sistemas, A* da
+  Auditorio, Cafetería, Biblioteca, Sala de estudio, Laboratorio con 145 m,
+  mientras que BFS da 4 tramos.
+
+
+
+
+
+
 
 ### A7. Árbol de decisión (IA básica)
 
