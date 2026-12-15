@@ -491,8 +491,6 @@ El cálculo recursivo sería:
 
 - Merge Sort: caso base, llamada recursiva 
 
-2- Merge Sort
-
 Descripción: 
 
 CampusRuta utiliza el algoritmo Merge Sort. El método ordenará las solicitudes de atención por prioridad, manteniendo el orden de llegada cuando dos solicitudes tengan la misma prioridad. 
