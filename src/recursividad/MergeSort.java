@@ -4,20 +4,21 @@ import pilacola.Solicitud;
 
 /**
  * ACTIVIDAD 5 - Algoritmo recursivo de ordenamiento (Merge Sort).
- * RESPONSABLE: [NOMBRE DEL INTEGRANTE DE A5].
+ * RESPONSABLE: [Mucho Mamani Richard].
  *
 /**
  * Ordenamiento recursivo Merge Sort para CampusRuta.
- *
- * Devuelve una COPIA ordenada por prioridad
- * (1 = alta primero).
- * Es estable y no modifica el arreglo original.
- */
+*/
 
 public final class MergeSort {
 
     private MergeSort() { }
 
+    /**
+     * Devuelve una COPIA ordenada por prioridad
+     * (1 = alta primero).
+     * Es estable y no modifica el arreglo original.
+     */
     public static Solicitud[] ordenarPorPrioridad(
             Solicitud[] solicitudes) {
 
@@ -108,3 +109,4 @@ public final class MergeSort {
         }
     }
 }
+
