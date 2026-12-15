@@ -59,7 +59,6 @@ Evaluación Integral Final · Algoritmo y Estructura de Datos Basados en Intelig
 12. [Video de sustentación](#12-video-de-sustentación)
 13. [Uso de herramientas de IA](#13-uso-de-herramientas-de-ia)
 14. [Limitaciones y mejoras futuras](#14-limitaciones-y-mejoras-futuras)
-15. [Referencias](#15-referencias)
 
 ---
 
