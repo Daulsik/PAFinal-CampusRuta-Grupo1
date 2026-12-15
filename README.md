@@ -519,7 +519,37 @@ El algoritmo Merge Sort utiliza la técnica de divide y vencerás para ordenar l
 4- Combinación: El método combinar() compara las prioridades y construye una lista ordenada. 
 
 
+Árbol de llamadas recursivas
 
+Para demostrar su funcionamiento, se utiliza un vector de 8 elementos que representa las prioridades de ocho solicitudes:
+
+Vector inicial:
+
+[3, 1, 2, 1, 3, 2, 1, 3]
+
+Árbol de división y combinación:
+
+<img width="417" height="454" alt="Captura de pantalla 2026-12-15 183550" src="https://github.com/user-attachments/assets/67e98b06-e2a6-4d06-b911-24f84b25da5a" />
+
+Caso base
+
+El caso base se cumple cuando el vector tiene un solo elemento o está vacío (inicio >= fin). En ese momento, el algoritmo deja de realizar llamadas recursivas porque el elemento ya está ordenado.
+
+Llamada recursiva
+
+El método ordenarRecursivo() se llama a sí mismo para ordenar la primera y la segunda mitad del vector. Después, el método combinar() compara las prioridades y une ambas mitades en orden ascendente.
+
+Resultado del ordenamiento
+
+- Prioridad 1: alta.
+
+- Prioridad 2: media.
+
+- Prioridad 3: baja.
+
+Vector ordenado:
+
+[1, 1, 1, 2, 2, 3, 3, 3]
 
 
 
