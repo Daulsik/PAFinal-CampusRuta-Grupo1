@@ -1,20 +1,5 @@
 <!--
-=====================================================================
- INSTRUCCIONES PARA EL EQUIPO (borrar este bloque antes de entregar)
-=====================================================================
-1. Todo lo que esté entre [CORCHETES] es un dato por completar o reemplazar.
-2. Cada responsable completa SOLO la sección de su actividad (sección 5) y la fila
-   de su módulo en la tabla de estructuras (sección 4). Los comentarios ocultos que hay
-   al inicio de cada sección explican qué debe quedar escrito. Borrarlos al terminar.
-3. La sección 2 (Descripción del problema, actividad A1) ya trae un borrador escrito para
-   el caso CampusRuta: revisarlo entre todos y ajustarlo si cambia algo del caso.
-4. Las capturas van en docs/capturas/ y se enlazan en la sección 10.
-5. El link del video va en la tabla de enlaces (arriba) y en la sección 12. Probarlo
-   en una ventana de incógnito antes de entregar.
-6. Cada módulo de src/ (menos Main y datos) llega como ESQUELETO VACÍO: tiene las firmas y
-   lanza UnsupportedOperationException. Cuando implementen el suyo, borren el aviso de la
-   cabecera del archivo y confirmen que la opción de su actividad (y la 9) corre sin errores.
-=====================================================================
+
 -->
 
 # CampusRuta
