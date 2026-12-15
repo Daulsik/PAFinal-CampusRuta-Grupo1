@@ -474,9 +474,9 @@ El método distanciaTotal() permite calcular cuántos metros recorrerá un estud
 
 Su funcionamiento consiste en sumar la distancia entre dos ambientes consecutivos y volver a llamar al mismo método para calcular los siguientes tramos. 
 
-Caso base: Cuando se llega al último ambiente de la ruta, devuelve 0 porque ya no existen más distancias que sumar. 
+ 1- Caso base: Cuando se llega al último ambiente de la ruta, devuelve 0 porque ya no existen más distancias que sumar. 
 
-Llamada recursiva: Suma la distancia del tramo actual con el resultado de la siguiente llamada, incrementando la posición i en uno. 
+ 2- Llamada recursiva: Suma la distancia del tramo actual con el resultado de la siguiente llamada, incrementando la posición i en uno. 
 
 Ejemplo Practico: 
 
@@ -485,6 +485,38 @@ Ejemplo Practico:
 <img width="623" height="122" alt="Captura de pantalla 2026-12-15 180553" src="https://github.com/user-attachments/assets/26ce2aca-884c-4de4-801b-a2bc23e2a2d6" />
 
 
+El cálculo recursivo sería: 
+
+120 + 80 + 60 = 260 metros 
+
+
+2- Merge Sort
+
+Descripción: 
+
+CampusRuta utiliza el algoritmo Merge Sort. El método ordenará las solicitudes de atención por prioridad, manteniendo el orden de llegada cuando dos solicitudes tengan la misma prioridad. 
+
+La implementación debe cumplir cuatro condiciones: 
+
+- Dividir el arreglo en dos mitades. 
+
+- Ordenar cada mitad mediante llamadas recursivas. 
+
+- Combinar las mitades comparando las prioridades. 
+
+- Mantener el arreglo original sin modificaciones y devolver una copia ordenada. 
+
+El algoritmo Merge Sort utiliza la técnica de divide y vencerás para ordenar las solicitudes de atención de CampusRuta. 
+
+ Funcionamiento: 
+
+1- Caso base: Cuando el arreglo tiene un solo elemento o está vacío (inicio >= fin), termina la recursividad porque ya está ordenado. 
+
+2- División: Se calcula la posición media para separar el arreglo en dos partes.  
+
+3- Llamada recursiva: Se vuelve a ejecutar el método ordenarRecursivo() para ordenar cada mitad. 
+
+4- Combinación: El método combinar() compara las prioridades y construye una lista ordenada. 
 
 
 
