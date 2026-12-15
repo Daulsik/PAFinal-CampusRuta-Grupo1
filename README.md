@@ -194,7 +194,7 @@ La descripción completa está en la [sección 2](#2-descripción-del-problema-a
 - Operaciones sobre la matriz: [LISTA Y COMPLEJIDAD]
 - Eficiencia observada (mejor y peor caso del ordenamiento): [RESULTADO CON EL CONTADOR]
 
-### A3. Estructuras lineales dinámicas (lista enlazada)
+### A3. Estructuras lineales dinámicas 
 **Responsable:** Paco Becerra Juan· **Archivos:** `Actividad3.java`
 
 * **Tipo de lista y justificación:** Se implementó una **Lista Doblemente Enlazada** (`Actividad3`), donde cada nodo (`NodoDoble`) almacena el ambiente del campus y dos punteros (`siguiente` y `anterior`), además de las referencias `inicio`, `ultimo` y `actual`. A diferencia de los arreglos estáticos usados para el catálogo fijo de 9 ambientes (`Ambiente[]`), el itinerario calculado por el grafo  requiere una estructura dinámica que permita insertar paradas intermedias (como *Secretaría* o *Cafetería*) y eliminar ambientes en tiempo de ejecución sin desplazar elementos en memoria (registrando cada cambio en la pila de A4). Frente a una lista simple, el doble enlace habilita un **recorrido bidireccional** (`avanzar` y `retroceder` en **$O(1)$**) por si el estudiante toma un pasillo equivocado y necesita regresar al ambiente previo sin reiniciar desde el origen. Asimismo, se descartó una lista circular porque el desplazamiento tiene un inicio (`inicio.anterior == null`) y un destino final (`ultimo.siguiente == null`), no un ciclo continuo.
