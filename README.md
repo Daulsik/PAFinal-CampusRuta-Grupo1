@@ -211,14 +211,25 @@ La descripción completa está en la [sección 2](#2-descripción-del-problema-a
 - Eficiencia observada (mejor y peor caso del ordenamiento): [RESULTADO CON EL CONTADOR]
 
 ### A3. Estructuras lineales dinámicas (lista enlazada)
+**Responsable:** Paco Becerra Juan· **Archivos:** `Actividad3.java`
 
-**Responsable:** Mora Mendieta, Marvin · **Archivos:** `src/lineales/ListaDoble.java`
+* **Tipo de lista y justificación:** Se implementó una **Lista Doblemente Enlazada** (`Actividad3`), donde cada nodo (`NodoDoble`) almacena el ambiente del campus y dos punteros (`siguiente` y `anterior`), además de las referencias `inicio`, `ultimo` y `actual`[cite: 5, 11]. A diferencia de los arreglos estáticos usados para el catálogo fijo de 9 ambientes (`Ambiente[]`), el itinerario calculado por el grafo (A6) requiere una estructura dinámica que permita insertar paradas intermedias (como *Secretaría* o *Cafetería*) y eliminar ambientes en tiempo de ejecución sin desplazar elementos en memoria (registrando cada cambio en la pila de A4). Frente a una lista simple, el doble enlace habilita un **recorrido bidireccional** (`avanzar` y `retroceder` en $O(1)$) por si el estudiante toma un pasillo equivocado y necesita regresar al ambiente previo sin reiniciar desde el origen[cite: 6, 13, 14]. Asimismo, se descartó una lista circular porque el desplazamiento tiene un inicio (`inicio.anterior == null`) y un destino final (`ultimo.siguiente == null`), no un ciclo continuo[cite: 8, 11].
 
-<!-- Debe quedar escrito: tipo de lista elegido y por qué (doble: recorrido en ambos sentidos y eliminación directa); operaciones (recorrido, inserción, búsqueda, eliminación); casos borde probados (vacía, un nodo, primero, último, intermedio). -->
+* **Operaciones implementadas:**
+  * `insertarFinal(String ambiente)` — Inserta un ambiente al final del itinerario en **$O(1)$** utilizando la referencia directa al nodo `ultimo`[cite: 16].
+  * `insertarDespuesDe(String referencia, String nuevoAmbiente)` — Inserta una parada intermedia después de un ambiente específico actualizando los enlaces vecinos en **$O(n)$** (búsqueda) y **$O(1)$** (reenlace)[cite: 15].
+  * `mostrarAdelante()` y `mostrarAtras()` — Recorren el itinerario completo de ida (`inicio -> ultimo`) y de regreso (`ultimo -> inicio`) en **$O(n)$**[cite: 13, 14].
+  * `avanzar()` y `retroceder()` — Desplazan el puntero de ubicación `actual` paso a paso en ambos sentidos en **$O(1)$**[cite: 6].
+  * `buscar(String ambiente)` — Verifica de forma secuencial si un ambiente está incluido en el itinerario en **$O(n)$**[cite: 19].
+  * `eliminar(String ambiente)` — Desconecta un nodo reajustando los punteros `anterior` y `siguiente` en **$O(n)$**[cite: 17].
 
-- Tipo de lista y justificación: [TEXTO]
-- Operaciones implementadas: [LISTA Y COMPLEJIDAD]
-- Casos borde probados: [LISTA]
+* **Casos borde probados:**
+  * **Lista vacía (`inicio == null`):** Verificación segura al intentar recorrer, avanzar, retroceder, buscar o eliminar sin lanzar `NullPointerException`.
+  * **Lista con un único nodo (`inicio == ultimo`):** Eliminación del único ambiente del itinerario restableciendo `inicio`, `ultimo` y `actual` a `null` sin errores de enlace[cite: 18].
+  * **Eliminación en los extremos:** Borrado del primer nodo (`actual == inicio`) actualizando `inicio.anterior = null`, y borrado del último nodo (`actual == ultimo`) actualizando `ultimo.siguiente = null`[cite: 17].
+  * **Inserción intermedia después del último nodo:** Actualización automática de la referencia `ultimo` cuando la referencia coincide con el final de la ruta.
+  * **Navegación en los límites:** Intentar `avanzar()` estando en el destino final (`ultimo`) o `retroceder()` estando en el origen (`inicio`) manteniendo el puntero en el límite sin desbordarse.
+
 
 ### A4. Estructuras LIFO y FIFO (pila y cola)
 
