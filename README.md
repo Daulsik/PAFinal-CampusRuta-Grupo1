@@ -757,16 +757,6 @@ El historial de commits de [URL DEL REPOSITORIO]/commits/main muestra el trabajo
 
 Duración: [MINUTOS]. Participan con cámara prendida: Huamancha Perez Jose Jossimar, Valdiviezo Castillo Gabriel Sebastian, Paco Becerra Juan Steve, Mora Mendieta Marvin y Mucho Mamani Richard.
 
-| Minutos | Bloque | Quién habla |
-| --- | --- | --- |
-| [0:00-1:00] | Presentación del equipo, del curso y del caso | [NOMBRE] |
-| [1:00-2:30] | Problema y modelado (A1) | [NOMBRE] |
-| [2:30-5:30] | Vector, matriz y lista doble (A2, A3) | [NOMBRE] |
-| [5:30-8:30] | Pila, cola y recursividad (A4, A5) | [NOMBRE] |
-| [8:30-10:30] | Grafo y búsqueda (A6) | [NOMBRE] |
-| [10:30-12:00] | Árbol de decisión e IA básica (A7) | [NOMBRE] |
-| [12:00-14:00] | Demostración integrada (A8) | [NOMBRE] |
-| [14:00-15:00] | Decisiones técnicas y aporte de cada integrante | Todos |
 
 ---
 
