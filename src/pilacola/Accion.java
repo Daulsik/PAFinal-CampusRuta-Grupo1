@@ -1,6 +1,6 @@
 package pilacola;
 
-/** Cambio hecho al itinerario; se guarda en la pila para poder deshacerlo. */
+
 public class Accion {
 
     public enum Tipo { AGREGAR, ELIMINAR }
