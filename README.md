@@ -13,7 +13,7 @@ Evaluación Integral Final · Algoritmo y Estructura de Datos Basados en Intelig
 | Recurso | Enlace |
 | --- | --- |
 | Video de sustentación (YouTube, no listado) | [PEGAR AQUÍ EL LINK DEL VIDEO] |
-| Repositorio en GitHub | [[URL DEL REPOSITORIO]](https://github.com/Daulsik/PAFinal-CampusRuta-Grupo1) |
+| Repositorio en GitHub | [ (https://github.com/Daulsik/PAFinal-CampusRuta-Grupo1) |
 
 ## Datos del trabajo
 
