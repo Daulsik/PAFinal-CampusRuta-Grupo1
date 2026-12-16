@@ -362,16 +362,45 @@ public class ListaDoble {
 ```
 
 </details>
-
-
 ### A4. Estructuras LIFO y FIFO (pila y cola)
 
-**Responsable:** Valdiviezo Castillo, Gabriel Sebastian · **Archivos:** `src/pilacola/Pila.java`, `src/pilacola/Cola.java`
+**Responsable:** Valdiviezo Castillo Gabriel Sebastian · **Archivos:** `src/pilacola/Pila.java`, `src/pilacola/Cola.java`, `src/pilacola/Accion.java`, `src/pilacola/Solicitud.java`
 
-<!-- Debe quedar escrito: por qué pila en el historial y por qué cola en las solicitudes (el PDF exige explicar por qué una y no la otra en cada escenario); cómo se controla pila o cola vacía; si se implementaron con vector o con nodos. -->
+- **Pila (historial para deshacer):** Cada vez que el estudiante agrega o elimina
+  una parada del itinerario (A3), se guarda una `Accion` en la pila. Al deshacer,
+  se saca el tope (`pop`), que es el cambio más reciente, y se revierte: si fue
+  un AGREGAR se elimina esa parada, y si fue un ELIMINAR se vuelve a agregar.
+  Se usa pila (LIFO) porque deshacer siempre debe revertir primero lo último que
+  se hizo. Con una cola se desharía primero el cambio más antiguo, y el
+  itinerario quedaría inconsistente (por ejemplo, se intentaría quitar una parada
+  que depende de otra agregada después).
 
-- Pila (historial para deshacer): [JUSTIFICACIÓN Y CÓMO SE IMPLEMENTÓ]
-- Cola (solicitudes de atención): [JUSTIFICACIÓN Y CÓMO SE IMPLEMENTÓ]
+- **Cola (solicitudes de atención):** Las solicitudes de secretaría, laboratorio
+  y biblioteca se registran con `encolar` al final y se atienden con `desencolar`
+  desde el frente. Se usa cola (FIFO) porque la atención es por orden de llegada:
+  quien llegó primero es atendido primero. Con una pila se atendería primero a
+  la última persona en llegar y los primeros esperarían indefinidamente. La
+  prioridad (1 alta, 2 media, 3 baja) no altera la atención; solo se usa en el
+  reporte, que ordena una copia de la cola con Merge Sort (A5) sin modificarla.
+
+- **Implementación:** Ambas estructuras se implementaron con **nodos enlazados**
+  (no con vector), de modo que no tienen un tamaño máximo fijo ni requieren
+  redimensionar. La pila guarda solo el puntero `tope`; la cola guarda `frente`
+  y `fin`, por eso encolar y desencolar son O(1) sin recorrer la lista.
+
+- **Control de pila o cola vacía:** `pop`, `peek`, `desencolar` y `frente`
+  verifican `estaVacia()` y devuelven `null` en lugar de lanzar una excepción.
+  `Main` revisa ese caso y muestra "No hay acciones para deshacer" o
+  "No hay solicitudes pendientes". En `desencolar`, si la cola queda vacía,
+  también se reinicia `fin = null` para evitar un puntero colgante.
+
+| Operación | Pila | Cola | Complejidad |
+| --- | --- | --- | --- |
+| Insertar | `push` (en el tope) | `encolar` (al final) | O(1) |
+| Extraer | `pop` (del tope) | `desencolar` (del frente) | O(1) |
+| Consultar | `peek` | `frente` | O(1) |
+| Vacía / tamaño | `estaVacia`, `tamano` | `estaVacia`, `tamano` | O(1) |
+| Copia para reporte | - | `comoLista` | O(n) |
 
 ### A5. Recursividad y ordenamiento recursivo
 
