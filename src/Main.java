@@ -42,7 +42,7 @@ public class Main {
     private static final String[] FRANJAS = DatosCampus.FRANJAS;
 
     // ---- Módulos de las demás actividades ----
-    private static final Grafo GRAFO = new Grafo(AMBIENTES, DISTANCIAS);               // A6
+    private static final Grafo GRAFO = new Grafo(DISTANCIAS, coordenadas(true), coordenadas(false)); // A6
     private static final ArbolDecision ARBOL = new ArbolDecision(AMBIENTES, AFLUENCIA); // A7
 
     // ---- Estado de la sesión del usuario ----
@@ -232,11 +232,13 @@ public class Main {
             System.out.println("Ya estás en el destino (" + destino.getNombre() + ").");
             return null;
         }
-        int[] porTramos = GRAFO.bfs(ubicacion, destino.getId());
-        int exploradosBfs = GRAFO.ultimosNodosExplorados();
-        int[] porDistancia = GRAFO.aEstrella(ubicacion, destino.getId());
-        int exploradosAEstrella = GRAFO.ultimosNodosExplorados();
-        if (porTramos.length == 0 || porDistancia.length == 0) {
+        Grafo.Resultado resBfs = GRAFO.bfs(ubicacion, destino.getId());
+        Grafo.Resultado resAEstrella = GRAFO.aEstrella(ubicacion, destino.getId());
+        int[] porTramos = aArreglo(resBfs.camino);
+        int exploradosBfs = resBfs.nodosExplorados;
+        int[] porDistancia = aArreglo(resAEstrella.camino);
+        int exploradosAEstrella = resAEstrella.nodosExplorados;
+        if (!resBfs.encontrado || !resAEstrella.encontrado) {
             System.out.println("No existe camino entre " + AMBIENTES[ubicacion].getNombre()
                     + " y " + destino.getNombre() + ".");
             return null;
@@ -245,6 +247,25 @@ public class Main {
         mostrarRuta("BFS (menos tramos)    ", porTramos, exploradosBfs);
         mostrarRuta("A*  (menor distancia) ", porDistancia, exploradosAEstrella);
         return porDistancia;
+    }
+
+    /** Coordenadas x (o y) de cada ambiente, en el orden de sus ids; las usa la heurística de A*. */
+    private static double[] coordenadas(boolean ejeX) {
+        Ambiente[] lista = DatosCampus.ambientes();
+        double[] c = new double[lista.length];
+        for (int i = 0; i < lista.length; i++) {
+            c[i] = ejeX ? lista[i].getX() : lista[i].getY();
+        }
+        return c;
+    }
+
+    /** Convierte la lista de ids que devuelve Grafo en el arreglo que usan el resto de métodos. */
+    private static int[] aArreglo(java.util.List<Integer> ids) {
+        int[] r = new int[ids.size()];
+        for (int i = 0; i < r.length; i++) {
+            r[i] = ids.get(i);
+        }
+        return r;
     }
 
     private static void mostrarRuta(String titulo, int[] ruta, int explorados) {
