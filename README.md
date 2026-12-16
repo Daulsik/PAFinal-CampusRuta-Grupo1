@@ -13,20 +13,17 @@ Evaluación Integral Final · Algoritmo y Estructura de Datos Basados en Intelig
 | Recurso | Enlace |
 | --- | --- |
 | Video de sustentación (YouTube, no listado) | [PEGAR AQUÍ EL LINK DEL VIDEO] |
-| Repositorio en GitHub | [URL DEL REPOSITORIO] |
-| Docente con acceso al repositorio (si es privado) | [USUARIO DE GITHUB DEL DOCENTE] |
+| Repositorio en GitHub | [[URL DEL REPOSITORIO]](https://github.com/Daulsik/PAFinal-CampusRuta-Grupo1) |
 
 ## Datos del trabajo
 
 | Campo | Detalle |
 | --- | --- |
 | Institución | ISIL |
-| Programa / Carrera | [PROGRAMA O CARRERA] |
 | Curso | Algoritmo y Estructura de Datos Basados en Inteligencia Artificial |
 | NRC | 4682 |
 | Docente | Wilder Julio Espinoza Bravo |
-| Fecha de entrega | Martes 15 de diciembre de 2026 (cierre en la plataforma: 23:59) |
-| Sustentación | [FECHA Y MODALIDAD DE LA SUSTENTACIÓN] (15 minutos de exposición + 5 de preguntas) |
+| Sustentación | 15 de diciembre y sutentacion por video (15 minutos de exposición + 5 de preguntas) |
 
 ## Contenido
 
@@ -49,8 +46,6 @@ Evaluación Integral Final · Algoritmo y Estructura de Datos Basados en Intelig
 
 ## 1. Integrantes y aporte de cada uno
 
-<!-- Reparto propuesto: ajustarlo a lo que acordó el equipo. Son 5 integrantes (el PDF pide 4 como base y 5 como máximo). El video exige que cada uno diga su aporte; esta tabla lo respalda por escrito. -->
-
 | N° | Nombre completo | Usuario de GitHub | Rol | Actividades | Archivos principales | Aporte en una o dos líneas |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Huamancha Perez, Jose Jossimar | [@Daulsik](https://github.com/Daulsik) | Coordinación, repositorio e integración | A1, A8 | `README.md`, `src/Main.java`, `src/datos/` | [QUÉ HIZO] |
@@ -59,13 +54,12 @@ Evaluación Integral Final · Algoritmo y Estructura de Datos Basados en Intelig
 | 4 | Mora Mendieta, Marvin | [@moramendieta1208](https://github.com/moramendieta1208) | Estructuras lineales | A6 | `src/grafos/Grafo.java` | aplicacion de los recorridos |
 | 5 | Mucho Mamani, Richard | [@RichardMucho](https://github.com/RichardMucho) | Recursividad y Ordenamiento Recursivo| A5 | `src/recursividad/`, `docs/capturas/` | [QUÉ HIZO] |
 
-Cada integrante revisó y ejecutó el código de al menos otro compañero (revisión cruzada): [QUIÉN REVISÓ A QUIÉN].
 
 ---
 
 ## 2. Descripción del problema (A1)
 
-<!-- Actividad 1 del PDF: definir el problema real; describir contexto, datos de entrada, restricciones, procesos principales y salida esperada; explicar qué información se gestiona con arreglos o matrices y por qué. Este borrador ya cubre los seis puntos para el caso CampusRuta. Si el equipo cambia de caso, reescribirlo completo. -->
+<!-- Actividad 1 del PDF: definir el problema real; describir contexto, datos de entrada, restricciones, procesos principales y salida esperada; explicar qué información se gestiona con arreglos o matrices y por qué. -->
 
 ### 2.1 Contexto
 
