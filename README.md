@@ -188,253 +188,181 @@ La descripción completa está en la [sección 2](#2-descripción-del-problema-a
 - Operaciones sobre la matriz: [LISTA Y COMPLEJIDAD]
 - Eficiencia observada (mejor y peor caso del ordenamiento): [RESULTADO CON EL CONTADOR]
 
-### A3. Estructuras lineales dinámicas 
-**Responsable:** Paco Becerra Juan· **Archivos:** `Actividad3.java`
+### A3. Estructuras lineales dinámicas (lista enlazada)
+**Responsable:** Mora Mendieta, Marvin · **Archivos:** `src/lineales/ListaDoble.java`
 
-* **Tipo de lista y justificación:** Se implementó una **Lista Doblemente Enlazada** (`Actividad3`), donde cada nodo (`NodoDoble`) almacena el ambiente del campus y dos punteros (`siguiente` y `anterior`), además de las referencias `inicio`, `ultimo` y `actual`. A diferencia de los arreglos estáticos usados para el catálogo fijo de 9 ambientes (`Ambiente[]`), el itinerario calculado por el grafo  requiere una estructura dinámica que permita insertar paradas intermedias (como *Secretaría* o *Cafetería*) y eliminar ambientes en tiempo de ejecución sin desplazar elementos en memoria (registrando cada cambio en la pila de A4). Frente a una lista simple, el doble enlace habilita un **recorrido bidireccional** (`avanzar` y `retroceder` en **$O(1)$**) por si el estudiante toma un pasillo equivocado y necesita regresar al ambiente previo sin reiniciar desde el origen. Asimismo, se descartó una lista circular porque el desplazamiento tiene un inicio (`inicio.anterior == null`) y un destino final (`ultimo.siguiente == null`), no un ciclo continuo.
+* **Tipo de lista y justificación:** Se implementó una **Lista Doblemente Enlazada** (`ListaDoble`), compuesta por nodos propios (`Nodo` con `dato` de tipo `Ambiente` y enlaces `siguiente` y `anterior`) junto con los punteros `primero` y `ultimo`, sin utilizar librerías externas de `java.util`. A diferencia de los arreglos estáticos empleados para el catálogo fijo de 9 ambientes (`Ambiente[]`), el itinerario calculado por el grafo (A6) requiere una estructura dinámica que permita agregar o eliminar paradas en tiempo de ejecución sin desplazar elementos en memoria (registrando cada modificación en la pila de A4). Frente a una lista simplemente enlazada, el doble enlace habilita un **recorrido bidireccional** (`recorrerAdelante` y `recorrerAtras`) y una **eliminación directa** reajustando los punteros vecinos sin necesidad de volver a recorrer desde `primero`. Asimismo, se descartó una lista circular porque el desplazamiento tiene un origen definido (`primero.anterior == null`) y un destino final (`ultimo.siguiente == null`), no un ciclo continuo.
 
 * **Operaciones implementadas:**
-  * `insertarFinal(String ambiente)` — Inserta un ambiente al final del itinerario en **$O(1)$** utilizando la referencia directa al nodo `ultimo`.
-  * `insertarDespuesDe(String referencia, String nuevoAmbiente)` — Inserta una parada intermedia después de un ambiente específico actualizando los enlaces vecinos en **$O(n)$** (búsqueda) y **$O(1)$** (reenlace).
-  * `mostrarAdelante()` y `mostrarAtras()` — Recorren el itinerario completo de ida (`inicio -> ultimo`) y de regreso (`ultimo -> inicio`) en **$O(n)$**.
-  * `avanzar()` y `retroceder()` — Desplazan el puntero de ubicación `actual` paso a paso en ambos sentidos en **$O(1)$**.
-  * `buscar(String ambiente)` — Verifica de forma secuencial si un ambiente está incluido en el itinerario en **$O(n)$**.
-  * `eliminar(String ambiente)` — Desconecta un nodo reajustando los punteros `anterior` y `siguiente` en **$O(n)$**.
+  * `agregarAlInicio(Ambiente a)` — Inserta una parada al comienzo del itinerario en **$O(1)$** actualizando el puntero `primero`.
+  * `agregarAlFinal(Ambiente a)` — Inserta una parada al final del itinerario en **$O(1)$** utilizando la referencia directa al nodo `ultimo`.
+  * `eliminar(int idAmbiente)` — Localiza y desconecta el nodo cuyo `Ambiente` coincide con el ID dado, reajustando los enlaces `anterior` y `siguiente` en **$O(n)$**.
+  * `buscar(int idAmbiente)` — Recorre secuencialmente desde `primero` para retornar la posición base 0 de la parada (o `-1` si no existe) en **$O(n)$**.
+  * `recorrerAdelante()` y `recorrerAtras()` — Construyen en texto el itinerario completo de ida (`primero -> ultimo`) y de regreso (`ultimo -> primero`) en **$O(n)$**.
+  * `tamanio()`, `estaVacia()` y `ultimo()` — Consultan la cantidad de paradas, el estado vacío y el destino final actual en **$O(1)$**.
+  * `aArreglo()` — Exporta las paradas actuales a un arreglo `Ambiente[]` en **$O(n)$** para validar pasillos conectados y calcular la distancia recursiva en A5.
 
 * **Casos borde probados:**
-  * **Lista vacía (`inicio == null`):** Verificación segura al intentar recorrer, avanzar, retroceder, buscar o eliminar sin lanzar `NullPointerException`.
-  * **Lista con un único nodo (`inicio == ultimo`):** Eliminación del único ambiente del itinerario restableciendo `inicio`, `ultimo` y `actual` a `null` sin errores de enlace.
-  * **Eliminación en los extremos:** Borrado del primer nodo (`actual == inicio`) actualizando `inicio.anterior = null`, y borrado del último nodo (`actual == ultimo`) actualizando `ultimo.siguiente = null`.
-  * **Inserción intermedia después del último nodo:** Actualización automática de la referencia `ultimo` cuando la referencia coincide con el final de la ruta.
-  * **Navegación en los límites:** Intentar `avanzar()` estando en el destino final (`ultimo`) o `retroceder()` estando en el origen (`inicio`) manteniendo el puntero en el límite sin desbordarse.
+  * **Lista vacía (`primero == null`):** Retorno seguro de `"(itinerario vacío)"` en ambos recorridos, `-1` en `buscar()`, `null` en `ultimo()`, `false` en `eliminar()` y arreglo vacío en `aArreglo()` sin lanzar `NullPointerException`.
+  * **Lista con un único nodo (`primero == ultimo`):** Eliminación del único ambiente del itinerario restableciendo `primero` y `ultimo` a `null` y `cantidad` a `0`.
+  * **Eliminación del primer nodo (`actual == primero`):** Actualización de `primero = actual.siguiente` y reasignación de `primero.anterior = null`.
+  * **Eliminación del último nodo (`actual == ultimo`):** Actualización de `ultimo = actual.anterior` y reasignación de `ultimo.siguiente = null`.
+  * **Eliminación de un nodo intermedio:** Reconexión directa entre `actual.anterior.siguiente` y `actual.siguiente.anterior` sin romper la cadena.
+
 <details>
-<summary><strong>Ver código completo de <code>Actividad3.java</code></strong></summary>
+<summary><strong>Ver código completo de <code>src/lineales/ListaDoble.java</code></strong></summary>
 
 ```java
-import java.util.Scanner;
+package lineales;
 
-public class Actividad3 {
+import datos.Ambiente;
 
-    public static class NodoDoble {
-        public String ambiente;
-        public NodoDoble siguiente;
-        public NodoDoble anterior;
+public class ListaDoble {
 
-        public NodoDoble(String ambiente) {
-            this.ambiente = ambiente;
+    private static class Nodo {
+        Ambiente dato;
+        Nodo siguiente;
+        Nodo anterior;
+
+        Nodo(Ambiente dato) {
+            this.dato = dato;
             this.siguiente = null;
             this.anterior = null;
         }
     }
 
-    private NodoDoble inicio;
-    private NodoDoble ultimo;
-    private NodoDoble actual;
+    private Nodo primero;
+    private Nodo ultimo;
+    private int cantidad;
 
-    public Actividad3() {
-        this.inicio = null;
+    public ListaDoble() {
+        this.primero = null;
         this.ultimo = null;
-        this.actual = null;
+        this.cantidad = 0;
     }
 
-    // inserción al final optimizada O(1)
-    public void insertarFinal(String ambiente) {
-        NodoDoble nuevo = new NodoDoble(ambiente);
-        if (inicio == null) {
-            inicio = ultimo = actual = nuevo;
+    public void agregarAlInicio(Ambiente a) {
+        if (a == null) return;
+        Nodo nuevo = new Nodo(a);
+        if (primero == null) {
+            primero = ultimo = nuevo;
+        } else {
+            nuevo.siguiente = primero;
+            primero.anterior = nuevo;
+            primero = nuevo;
+        }
+        cantidad++;
+    }
+
+    public void agregarAlFinal(Ambiente a) {
+        if (a == null) return;
+        Nodo nuevo = new Nodo(a);
+        if (primero == null) {
+            primero = ultimo = nuevo;
         } else {
             ultimo.siguiente = nuevo;
             nuevo.anterior = ultimo;
             ultimo = nuevo;
         }
+        cantidad++;
     }
 
-    // Inserción intermedia después de un ambiente O(n) busqueda + O(1) enlace
-    public boolean insertarDespuesDe(String referencia, String nuevoAmbiente) {
-        NodoDoble temp = inicio;
-        while (temp != null) {
-            if (temp.ambiente.equalsIgnoreCase(referencia)) {
-                NodoDoble nuevo = new NodoDoble(nuevoAmbiente);
-                nuevo.siguiente = temp.siguiente;
-                nuevo.anterior = temp;
-
-                if (temp.siguiente != null) {
-                    temp.siguiente.anterior = nuevo;
-                } else {
-                    ultimo = nuevo;
-                }
-                temp.siguiente = nuevo;
-                return true;
-            }
-            temp = temp.siguiente;
-        }
-        return false;
-    }
-
-    // recorrido hacia adelante O(n)
-    public void mostrarAdelante() {
-        if (inicio == null) {
-            System.out.println("Itinerario vacío (NULL).");
-            return;
-        }
-        NodoDoble temp = inicio;
-        System.out.print("Itinerario (Ida):     ");
-        while (temp != null) {
-            if (temp == actual) {
-                System.out.print("[" + temp.ambiente + " (ESTAS AQUI)] <-> ");
-            } else {
-                System.out.print(temp.ambiente + " <-> ");
-            }
-            temp = temp.siguiente;
-        }
-        System.out.println("NULL");
-    }
-
-    // recorrido hacia atrás O(n)
-    public void mostrarAtras() {
-        if (ultimo == null) {
-            System.out.println("Itinerario vacío (NULL).");
-            return;
-        }
-        NodoDoble temp = ultimo;
-        System.out.print("Itinerario (Regreso): ");
-        while (temp != null) {
-            System.out.print(temp.ambiente + " <-> ");
-            temp = temp.anterior;
-        }
-        System.out.println("NULL");
-    }
-
-    // Navegacion bidireccional paso a paso: O(1)
-    public void avanzar() {
-        if (actual != null && actual.siguiente != null) {
-            actual = actual.siguiente;
-            System.out.println("-> Avanzando a: " + actual.ambiente);
-        } else {
-            System.out.println("-> Ya estás en el destino final (o itinerario vacío).");
-        }
-    }
-
-    public void retroceder() {
-        if (actual != null && actual.anterior != null) {
-            actual = actual.anterior;
-            System.out.println("<- Retrocediendo a: " + actual.ambiente);
-        } else {
-            System.out.println("<- Ya estás en el punto de inicio (o itinerario vacío).");
-        }
-    }
-
-    // Busqueda secuencial: O(n)
-    public boolean buscar(String ambiente) {
-        NodoDoble temp = inicio;
-        while (temp != null) {
-            if (temp.ambiente.equalsIgnoreCase(ambiente)) {
-                return true;
-            }
-            temp = temp.siguiente;
-        }
-        return false;
-    }
-
-    // Eliminación segura cubriendo casos borde: O(n)
-    public boolean eliminar(String ambiente) {
-        NodoDoble temp = inicio;
-        while (temp != null) {
-            if (temp.ambiente.equalsIgnoreCase(ambiente)) {
-                if (inicio == ultimo) { // Caso borde: único nodo
-                    inicio = ultimo = actual = null;
-                } else if (temp == inicio) { // Caso borde: primer nodo
-                    inicio = temp.siguiente;
-                    inicio.anterior = null;
-                    if (actual == temp) actual = inicio;
-                } else if (temp == ultimo) { // Caso borde: último nodo
-                    ultimo = temp.anterior;
+    public boolean eliminar(int idAmbiente) {
+        Nodo actual = primero;
+        while (actual != null) {
+            if (actual.dato.getId() == idAmbiente) {
+                if (primero == ultimo) {
+                    primero = ultimo = null;
+                } else if (actual == primero) {
+                    primero = actual.siguiente;
+                    primero.anterior = null;
+                } else if (actual == ultimo) {
+                    ultimo = actual.anterior;
                     ultimo.siguiente = null;
-                    if (actual == temp) actual = ultimo;
-                } else { // Nodo intermedio
-                    temp.anterior.siguiente = temp.siguiente;
-                    temp.siguiente.anterior = temp.anterior;
-                    if (actual == temp) actual = temp.siguiente;
+                } else {
+                    actual.anterior.siguiente = actual.siguiente;
+                    actual.siguiente.anterior = actual.anterior;
                 }
+                cantidad--;
                 return true;
             }
-            temp = temp.siguiente;
+            actual = actual.siguiente;
         }
         return false;
     }
 
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        Actividad3 itinerario = new Actividad3();
-
-        itinerario.insertarFinal("Aulas");
-        itinerario.insertarFinal("Cafetería");
-        itinerario.insertarFinal("Biblioteca");
-
-        int opcion;
-        do {
-            System.out.println("\n=== CAMPUSRUTA - A3: LISTA DOBLEMENTE ENLAZADA ===");
-            itinerario.mostrarAdelante();
-            System.out.println("1. Agregar ambiente al final");
-            System.out.println("2. Insertar parada intermedia");
-            System.out.println("3. Avanzar al siguiente ambiente");
-            System.out.println("4. Retroceder al ambiente anterior");
-            System.out.println("5. Mostrar recorrido inverso (Regreso)");
-            System.out.println("6. Buscar ambiente en el itinerario");
-            System.out.println("7. Eliminar ambiente del itinerario");
-            System.out.println("0. Salir");
-            System.out.print("Elige una opción: ");
-            opcion = sc.nextInt();
-            sc.nextLine();
-
-            switch (opcion) {
-                case 1:
-                    System.out.print("Nombre del ambiente a agregar: ");
-                    itinerario.insertarFinal(sc.nextLine());
-                    System.out.println("-> Ambiente agregado.");
-                    break;
-                case 2:
-                    System.out.print("Insertar después de: ");
-                    String ref = sc.nextLine();
-                    System.out.print("Nuevo ambiente: ");
-                    String nuevo = sc.nextLine();
-                    System.out.println(itinerario.insertarDespuesDe(ref, nuevo)
-                            ? "-> Parada intermedia insertada."
-                            : "-> Ambiente de referencia no encontrado.");
-                    break;
-                case 3:
-                    itinerario.avanzar();
-                    break;
-                case 4:
-                    itinerario.retroceder();
-                    break;
-                case 5:
-                    itinerario.mostrarAtras();
-                    break;
-                case 6:
-                    System.out.print("Ambiente a buscar: ");
-                    System.out.println(itinerario.buscar(sc.nextLine())
-                            ? "-> SÍ está en el itinerario."
-                            : "-> NO está en el itinerario.");
-                    break;
-                case 7:
-                    System.out.print("Ambiente a eliminar: ");
-                    System.out.println(itinerario.eliminar(sc.nextLine())
-                            ? "-> Ambiente eliminado."
-                            : "-> Ambiente no encontrado.");
-                    break;
-                case 0:
-                    System.out.println("Saliendo...");
-                    break;
-                default:
-                    System.out.println("Opción inválida.");
+    public int buscar(int idAmbiente) {
+        Nodo actual = primero;
+        int pos = 0;
+        while (actual != null) {
+            if (actual.dato.getId() == idAmbiente) {
+                return pos;
             }
-        } while (opcion != 0);
-        sc.close();
+            actual = actual.siguiente;
+            pos++;
+        }
+        return -1;
+    }
+
+    public String recorrerAdelante() {
+        if (primero == null) {
+            return "(itinerario vacío)";
+        }
+        StringBuilder sb = new StringBuilder();
+        Nodo actual = primero;
+        while (actual != null) {
+            sb.append(actual.dato.getNombre());
+            if (actual.siguiente != null) {
+                sb.append(" -> ");
+            }
+            actual = actual.siguiente;
+        }
+        return sb.toString();
+    }
+
+    public String recorrerAtras() {
+        if (ultimo == null) {
+            return "(itinerario vacío)";
+        }
+        StringBuilder sb = new StringBuilder();
+        Nodo actual = ultimo;
+        while (actual != null) {
+            sb.append(actual.dato.getNombre());
+            if (actual.anterior != null) {
+                sb.append(" -> ");
+            }
+            actual = actual.anterior;
+        }
+        return sb.toString();
+    }
+
+    public int tamanio() {
+        return cantidad;
+    }
+
+    public boolean estaVacia() {
+        return primero == null;
+    }
+
+    public Ambiente ultimo() {
+        return (ultimo != null) ? ultimo.dato : null;
+    }
+
+    public Ambiente[] aArreglo() {
+        Ambiente[] arreglo = new Ambiente[cantidad];
+        Nodo actual = primero;
+        int i = 0;
+        while (actual != null) {
+            arreglo[i++] = actual.dato;
+            actual = actual.siguiente;
+        }
+        return arreglo;
     }
 }
 ```
+
 </details>
+
 
 ### A4. Estructuras LIFO y FIFO (pila y cola)
 
