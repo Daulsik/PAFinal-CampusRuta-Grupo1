@@ -50,7 +50,7 @@ Evaluación Integral Final · Algoritmo y Estructura de Datos Basados en Intelig
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Huamancha Perez, Jose Jossimar | [@Daulsik](https://github.com/Daulsik) | Coordinación, repositorio e integración | A1, A8 | `README.md`, `src/Main.java`, `src/datos/` | [QUÉ HIZO] |
 | 2 | Valdiviezo Castillo, Gabriel Sebastian | [@ToxicValdo](https://github.com/ToxicValdo) | FIFO y LIFO | A4 | `src/pilacola` | Explicar y Justificar el uso de FIFO y LIFO |
-| 3 | Paco Becerra, Juan Steve | [@XEPHAROS](https://github.com/XEPHAROS) | Estructuras lineales dinámicas  | A3 | `src/pilacola/`, `src/recursividad/` | Explicar y Justificar el uso de lista doblemente enlazada  |
+| 3 | Paco Becerra, Juan Steve | [@XEPHAROS](https://github.com/XEPHAROS) | Estructuras lineales dinámicas  | A3 | `src/lineales/ListaDoble.java` | Explicar y Justificar el uso de lista doblemente enlazada  |
 | 4 | Mora Mendieta, Marvin | [@moramendieta1208](https://github.com/moramendieta1208) | Estructuras lineales | A6 | `src/grafos/Grafo.java` | aplicacion de los recorridos |
 | 5 | Mucho Mamani, Richard | [@RichardMucho](https://github.com/RichardMucho) | Recursividad y Ordenamiento Recursivo| A5 | `src/recursividad/`, `docs/capturas/` | [QUÉ HIZO] |
 
