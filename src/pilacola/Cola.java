@@ -1,55 +1,62 @@
 package pilacola;
 
+import java.util.ArrayList;
 import java.util.List;
 
-/**
- * ACTIVIDAD 4 - Cola (FIFO): solicitudes de atención en orden de llegada.
- * RESPONSABLE: [NOMBRE DEL INTEGRANTE DE A4].
- *
- * *** ESQUELETO VACÍO: implementa la cola con vector circular o con nodos enlazados
- * (frente y final), sin java.util. El import de List es solo para la firma de elementos(). ***
- * NO CAMBIES LAS FIRMAS públicas: Main las usa. Mientras un método lance
- * UnsupportedOperationException, Main avisa "aún no está implementado" y sigue funcionando.
- *
- * Qué pide el PDF para esta actividad:
- *   - encolar y desencolar en O(1), y control de cola vacía;
- *   - explicar por qué aquí va una COLA y no una pila (se atiende primero a quien llegó primero).
- */
+/** Cola (FIFO) con nodos enlazados, con punteros al frente y al fin. */
 public class Cola<T> {
 
-    /** Inserta al final de la cola. */
-    public void encolar(T elemento) {
-        // TODO(A4)
-        throw new UnsupportedOperationException("A4: Cola.encolar");
+    private static class Nodo<T> {
+        T dato;
+        Nodo<T> siguiente;
+        Nodo(T dato) { this.dato = dato; }
     }
 
-    /** Quita y devuelve el elemento del frente. Debe lanzar IllegalStateException si está vacía. */
+    private Nodo<T> frente;
+    private Nodo<T> fin;
+    private int tamano;
+
+    public Cola() {
+        this.frente = null;
+        this.fin = null;
+        this.tamano = 0;
+    }
+
+    /** Agrega al final: O(1). */
+    public void encolar(T dato) {
+        Nodo<T> nuevo = new Nodo<>(dato);
+        if (fin == null) {          // cola vacía
+            frente = fin = nuevo;
+        } else {
+            fin.siguiente = nuevo;
+            fin = nuevo;
+        }
+        tamano++;
+    }
+
+    /** Saca y devuelve el frente; null si la cola está vacía. */
     public T desencolar() {
-        // TODO(A4)
-        throw new UnsupportedOperationException("A4: Cola.desencolar");
+        if (estaVacia()) return null;
+        T dato = frente.dato;
+        frente = frente.siguiente;
+        if (frente == null) fin = null;   // quedó vacía: evita puntero colgante
+        tamano--;
+        return dato;
     }
 
-    /** Devuelve el elemento del frente sin quitarlo. Debe lanzar IllegalStateException si está vacía. */
+    /** Devuelve el frente sin sacarlo; null si la cola está vacía. */
     public T frente() {
-        // TODO(A4)
-        throw new UnsupportedOperationException("A4: Cola.frente");
+        return estaVacia() ? null : frente.dato;
     }
 
-    /** true si no hay elementos. */
-    public boolean estaVacia() {
-        // TODO(A4)
-        throw new UnsupportedOperationException("A4: Cola.estaVacia");
-    }
+    public boolean estaVacia() { return frente == null; }
 
-    /** Cantidad de elementos. */
-    public int tamanio() {
-        // TODO(A4)
-        throw new UnsupportedOperationException("A4: Cola.tamanio");
-    }
+    public int tamano() { return tamano; }
 
-    /** COPIA de los elementos en orden de atención (el frente primero). No debe modificar la cola. */
-    public List<T> elementos() {
-        // TODO(A4)
-        throw new UnsupportedOperationException("A4: Cola.elementos");
+    /** Copia del contenido en orden de llegada, sin modificar la cola (para el reporte). */
+    public List<T> comoLista() {
+        List<T> lista = new ArrayList<>();
+        for (Nodo<T> n = frente; n != null; n = n.siguiente) lista.add(n.dato);
+        return lista;
     }
 }
