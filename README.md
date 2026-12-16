@@ -189,7 +189,7 @@ La descripción completa está en la [sección 2](#2-descripción-del-problema-a
 - Eficiencia observada (mejor y peor caso del ordenamiento): [RESULTADO CON EL CONTADOR]
 
 ### A3. Estructuras lineales dinámicas (lista enlazada)
-**Responsable:** Mora Mendieta, Marvin · **Archivos:** `src/lineales/ListaDoble.java`
+**Responsable:** Paco Becerra Juan Steve· **Archivos:** `src/lineales/ListaDoble.java`
 
 * **Tipo de lista y justificación:** Se implementó una **Lista Doblemente Enlazada** (`ListaDoble`), compuesta por nodos propios (`Nodo` con `dato` de tipo `Ambiente` y enlaces `siguiente` y `anterior`) junto con los punteros `primero` y `ultimo`, sin utilizar librerías externas de `java.util`. A diferencia de los arreglos estáticos empleados para el catálogo fijo de 9 ambientes (`Ambiente[]`), el itinerario calculado por el grafo (A6) requiere una estructura dinámica que permita agregar o eliminar paradas en tiempo de ejecución sin desplazar elementos en memoria (registrando cada modificación en la pila de A4). Frente a una lista simplemente enlazada, el doble enlace habilita un **recorrido bidireccional** (`recorrerAdelante` y `recorrerAtras`) y una **eliminación directa** reajustando los punteros vecinos sin necesidad de volver a recorrer desde `primero`. Asimismo, se descartó una lista circular porque el desplazamiento tiene un origen definido (`primero.anterior == null`) y un destino final (`ultimo.siguiente == null`), no un ciclo continuo.
 
