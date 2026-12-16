@@ -63,7 +63,7 @@ Evaluación Integral Final · Algoritmo y Estructura de Datos Basados en Intelig
 
 ### 2.1 Contexto
 
-En un campus con varios ambientes (aulas, biblioteca, laboratorio, cafetería, secretaría), los estudiantes pierden tiempo decidiendo a dónde ir según la hora y la ocupación de cada lugar, y buscando el camino más conveniente. Además, los ambientes que atienden por turnos (secretaría, laboratorio, biblioteca) reciben solicitudes sin un orden claro de atención.
+En un campus con varios ambientes (aulas, biblioteca, laboratorio, cafetería, secretaría), los estudiantes pierden tiempo decidiendo a dónde ir según la hora y la ocupación de cada lugar, y buscando el camino más conveniente. Además, los ambientes que atienden por turnos (secretaría, laboratorio, biblioteca) reciben solicitudes sin un orden claro de atención..
 
 CampusRuta simula un sistema que resuelve esas cuatro necesidades en un solo programa:
 
