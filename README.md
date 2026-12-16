@@ -362,6 +362,7 @@ public class ListaDoble {
 ```
 
 </details>
+
 ### A4. Estructuras LIFO y FIFO (pila y cola)
 
 **Responsable:** Valdiviezo Castillo Gabriel Sebastian · **Archivos:** `src/pilacola/Pila.java`, `src/pilacola/Cola.java`, `src/pilacola/Accion.java`, `src/pilacola/Solicitud.java`
