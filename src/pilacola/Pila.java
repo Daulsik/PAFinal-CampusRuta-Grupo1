@@ -1,5 +1,6 @@
 package pilacola;
 
+
 public class Pila<T> {
 
     private static class Nodo<T> {
@@ -9,35 +10,30 @@ public class Pila<T> {
     }
 
     private Nodo<T> tope;
-    private int tamano;
-
-    public Pila() {
-        this.tope = null;
-        this.tamano = 0;
-    }
+    private int tamanio;
 
     public void push(T dato) {
         Nodo<T> nuevo = new Nodo<>(dato);
         nuevo.abajo = tope;
         tope = nuevo;
-        tamano++;
+        tamanio++;
     }
 
-  
+   
     public T pop() {
         if (estaVacia()) return null;
         T dato = tope.dato;
         tope = tope.abajo;
-        tamano--;
+        tamanio--;
         return dato;
     }
 
-  
+    /** Devuelve el tope sin sacarlo; null si la pila está vacía. */
     public T peek() {
         return estaVacia() ? null : tope.dato;
     }
 
     public boolean estaVacia() { return tope == null; }
 
-    public int tamano() { return tamano; }
+    public int tamanio() { return tamanio; }
 }
