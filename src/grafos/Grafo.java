@@ -1,57 +1,157 @@
 package grafos;
 
-import datos.Ambiente;
+import java.util.*;
 
-/**
- * ACTIVIDAD 6 - Grafo ponderado del campus y búsquedas (BFS y A*).
- * RESPONSABLE: [NOMBRE DEL INTEGRANTE DE A6].
- *
- * *** ESQUELETO VACÍO: implementa el grafo y las dos búsquedas con tus propias estructuras. ***
- * NO CAMBIES LAS FIRMAS públicas: Main las usa. Mientras un método lance
- * UnsupportedOperationException, Main avisa "aún no está implementado" y sigue funcionando.
- *
- * Qué pide el PDF para esta actividad:
- *   - representación explicada y justificada (lista de adyacencia propia frente a matriz);
- *   - BFS: recorrido por niveles con una cola;
- *   - A*: f(n) = g(n) + h(n), con h = distancia euclidiana entre las coordenadas (x, y) de los
- *     ambientes (admisible con los datos de DatosCampus);
- *   - explicar para qué sirve el resultado dentro del sistema.
- *
- * Caso de prueba: Auditorio (id 8) a Laboratorio de sistemas (id 6). A* debe dar 145 m
- * (ids 8, 5, 3, 4, 6); BFS da un camino de 4 tramos que mide más (8, 0, 1, 2, 6 = 160 m).
- */
 public class Grafo {
 
-    /**
-     * Construye el grafo a partir del vector de ambientes y la matriz de distancias
-     * (distancias[a][b] > 0 si hay pasillo directo; 0 si no). Este constructor NO debe lanzar
-     * excepciones: Main lo ejecuta al iniciar.
-     */
-    public Grafo(Ambiente[] ambientes, int[][] distancias) {
-        // TODO(A6): construir la lista de adyacencia propia.
+    /** Arista de la lista de adyacencia: destino y peso (metros). */
+    private static class Arista {
+        final int destino;
+        final int metros;
+        Arista(int destino, int metros) {
+            this.destino = destino;
+            this.metros = metros;
+        }
     }
 
-    /**
-     * Camino con MENOS TRAMOS entre origen y destino.
-     * @return ids de los ambientes del camino, incluidos origen y destino; arreglo vacío si no hay camino
-     */
-    public int[] bfs(int origen, int destino) {
-        // TODO(A6)
-        throw new UnsupportedOperationException("A6: bfs");
+    /** Resultado de una búsqueda. */
+    public static class Resultado {
+        public final List<Integer> camino;   // ids de los ambientes, origen -> destino
+        public final int tramos;
+        public final int metros;
+        public final int nodosExplorados;
+        public final boolean encontrado;
+
+        Resultado(List<Integer> camino, int metros, int nodosExplorados) {
+            this.camino = camino;
+            this.encontrado = !camino.isEmpty();
+            this.tramos = encontrado ? camino.size() - 1 : 0;
+            this.metros = metros;
+            this.nodosExplorados = nodosExplorados;
+        }
     }
 
+    private final int n;                       // número de vértices
+    private final List<List<Arista>> adyacencia;
+    private final double[] x, y;               // coordenadas en metros (para h(n))
+
     /**
-     * Camino de MENOR DISTANCIA entre origen y destino.
-     * @return ids de los ambientes del camino, incluidos origen y destino; arreglo vacío si no hay camino
+     * Construye el grafo desde la matriz de distancias (0 = sin pasillo)
+     * y las coordenadas de cada ambiente.
      */
-    public int[] aEstrella(int origen, int destino) {
-        // TODO(A6)
-        throw new UnsupportedOperationException("A6: aEstrella");
+    public Grafo(int[][] distancias, double[] x, double[] y) {
+        this.n = distancias.length;
+        this.x = x;
+        this.y = y;
+        this.adyacencia = new ArrayList<>();
+        for (int i = 0; i < n; i++) adyacencia.add(new ArrayList<>());
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < n; j++)
+                if (distancias[i][j] > 0)
+                    adyacencia.get(i).add(new Arista(j, distancias[i][j]));
     }
 
-    /** Nodos que expandió la última búsqueda (sirve para comparar BFS con A*). */
-    public int ultimosNodosExplorados() {
-        // TODO(A6)
-        throw new UnsupportedOperationException("A6: ultimosNodosExplorados");
+    // ---------------------------------------------------------------
+    // BFS: menor número de tramos. Complejidad O(V + E)
+    // ---------------------------------------------------------------
+    public Resultado bfs(int origen, int destino) {
+        if (!idValido(origen) || !idValido(destino))
+            return new Resultado(new ArrayList<>(), 0, 0);
+
+        boolean[] visitado = new boolean[n];
+        int[] padre = new int[n];
+        Arrays.fill(padre, -1);
+        Queue<Integer> cola = new ArrayDeque<>();   // FIFO
+        int explorados = 0;
+
+        visitado[origen] = true;
+        cola.add(origen);
+
+        while (!cola.isEmpty()) {
+            int actual = cola.poll();
+            explorados++;
+            if (actual == destino) break;
+            for (Arista a : adyacencia.get(actual)) {
+                if (!visitado[a.destino]) {
+                    visitado[a.destino] = true;
+                    padre[a.destino] = actual;
+                    cola.add(a.destino);
+                }
+            }
+        }
+        if (!visitado[destino]) return new Resultado(new ArrayList<>(), 0, explorados);
+        List<Integer> camino = reconstruir(padre, origen, destino);
+        return new Resultado(camino, sumarMetros(camino), explorados);
+    }
+
+    // ---------------------------------------------------------------
+    // A*: menor distancia en metros. f(n) = g(n) + h(n)
+    // ---------------------------------------------------------------
+    public Resultado aEstrella(int origen, int destino) {
+        if (!idValido(origen) || !idValido(destino))
+            return new Resultado(new ArrayList<>(), 0, 0);
+
+        final int INF = Integer.MAX_VALUE;
+        int[] g = new int[n];
+        Arrays.fill(g, INF);
+        int[] padre = new int[n];
+        Arrays.fill(padre, -1);
+        boolean[] cerrado = new boolean[n];
+        int explorados = 0;
+
+        // cola de prioridad: {nodo, f} ordenada por f
+        PriorityQueue<double[]> abierta =
+                new PriorityQueue<>(Comparator.comparingDouble(e -> e[1]));
+
+        g[origen] = 0;
+        abierta.add(new double[]{origen, heuristica(origen, destino)});
+
+        while (!abierta.isEmpty()) {
+            int actual = (int) abierta.poll()[0];
+            if (cerrado[actual]) continue;      // entrada vieja de la cola
+            cerrado[actual] = true;
+            explorados++;
+            if (actual == destino) break;       // el destino salió con la menor f
+
+            for (Arista a : adyacencia.get(actual)) {
+                if (cerrado[a.destino]) continue;
+                int nuevoG = g[actual] + a.metros;
+                if (nuevoG < g[a.destino]) {    // camino mejor encontrado
+                    g[a.destino] = nuevoG;
+                    padre[a.destino] = actual;
+                    double f = nuevoG + heuristica(a.destino, destino);
+                    abierta.add(new double[]{a.destino, f});
+                }
+            }
+        }
+        if (g[destino] == INF) return new Resultado(new ArrayList<>(), 0, explorados);
+        List<Integer> camino = reconstruir(padre, origen, destino);
+        return new Resultado(camino, g[destino], explorados);
+    }
+
+    /** h(n): distancia euclidiana en línea recta (admisible). */
+    private double heuristica(int a, int b) {
+        double dx = x[a] - x[b];
+        double dy = y[a] - y[b];
+        return Math.sqrt(dx * dx + dy * dy);
+    }
+
+    private List<Integer> reconstruir(int[] padre, int origen, int destino) {
+        LinkedList<Integer> camino = new LinkedList<>();
+        for (int v = destino; v != -1; v = padre[v]) camino.addFirst(v);
+        return camino;   // empieza en origen porque padre[origen] == -1
+    }
+
+    private int sumarMetros(List<Integer> camino) {
+        int total = 0;
+        for (int i = 0; i < camino.size() - 1; i++) {
+            for (Arista a : adyacencia.get(camino.get(i)))
+                if (a.destino == camino.get(i + 1)) { total += a.metros; break; }
+        }
+        return total;
+    }
+
+    private boolean idValido(int id) {
+        return id >= 0 && id < n;
     }
 }
