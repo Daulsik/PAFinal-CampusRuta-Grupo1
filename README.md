@@ -159,7 +159,7 @@ flowchart LR
 | A2 | Vector `Ambiente[]` | `src/datos/DatosCampus.java` | Catálogo fijo con acceso directo por id | Acceso O(1); recorrido y búsqueda O(n) |
 | A2 | Matriz de afluencia | `src/datos/`, `src/lineales/OperacionesEstaticas.java` | Dos índices naturales (ambiente, franja) | Recorrer O(n · m) |
 | A2 | Ordenamiento burbuja con contador | `src/lineales/OperacionesEstaticas.java` | [POR QUÉ BURBUJA Y QUÉ SE OBSERVA CON EL CONTADOR] | [MEJOR Y PEOR CASO] |
-| A3 | Lista doblemente enlazada | `src/lineales/ListaDoble.java` | El itinerario cambia de tamaño y se recorre en ambos sentidos; eliminar un nodo usa su enlace anterior sin volver a buscarlo. [CONFIRMAR CON LA IMPLEMENTACIÓN] | Recorrer y buscar O(n); insertar al final O(1) si hay puntero al último |
+| A3 | Lista doblemente enlazada | `src/lineales/ListaDoble.java` | El itinerario cambia de tamaño y se recorre en ambos sentidos; eliminar un nodo usa su enlace anterior sin volver a buscarlo. | Recorrer y buscar O(n); insertar al final O(1) si hay puntero al último |
 | A4 | Pila | `src/pilacola/Pila.java` | El último cambio es el primero que se deshace (LIFO); una cola desharía primero el cambio más antiguo | push, pop y peek O(1) |
 | A4 | Cola | `src/pilacola/Cola.java` | Las solicitudes se atienden en orden de llegada (FIFO); una pila atendería primero a la última persona | encolar y desencolar O(1) |
 | A5 | Recursividad (distancia total) | `src/recursividad/Recursion.java` | Suma de tramos que se define sobre una versión más corta del mismo problema. [CASO BASE] | O(n) |
