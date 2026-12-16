@@ -1,30 +1,36 @@
 package pilacola;
 
-import datos.Ambiente;
-
-/** Solicitud de atención en un ambiente con turnos (secretaría, laboratorio, biblioteca). */
+/** Solicitud de atención. La prioridad (1 alta, 2 media, 3 baja) solo se usa en el reporte. */
 public class Solicitud {
 
-    private final int id;
-    private final String descripcion;
-    private final int prioridad;      // 1 = alta, 2 = media, 3 = baja
-    private final Ambiente destino;
+    private static int contador = 0;
 
-    public Solicitud(int id, String descripcion, int prioridad, Ambiente destino) {
-        this.id = id;
+    private final int numeroLlegada;   
+    private final String descripcion;
+    private final String ambienteDestino;
+    private final int prioridad;
+
+    public Solicitud(String descripcion, String ambienteDestino, int prioridad) {
+        if (prioridad < 1 || prioridad > 3)
+            throw new IllegalArgumentException("La prioridad debe ser 1, 2 o 3.");
+        this.numeroLlegada = ++contador;
         this.descripcion = descripcion;
+        this.ambienteDestino = ambienteDestino;
         this.prioridad = prioridad;
-        this.destino = destino;
     }
 
-    public int getId() { return id; }
+    public int getNumeroLlegada() { return numeroLlegada; }
+
     public String getDescripcion() { return descripcion; }
+
+    public String getAmbienteDestino() { return ambienteDestino; }
+
     public int getPrioridad() { return prioridad; }
-    public Ambiente getDestino() { return destino; }
 
     @Override
     public String toString() {
-        String texto = prioridad == 1 ? "alta" : prioridad == 2 ? "media" : "baja";
-        return "#" + id + " [prioridad " + texto + "] " + descripcion + " -> " + destino.getNombre();
+        String[] nombres = {"", "alta", "media", "baja"};
+        return "#" + numeroLlegada + " [" + ambienteDestino + "] " + descripcion
+                + " (prioridad " + nombres[prioridad] + ")";
     }
 }
