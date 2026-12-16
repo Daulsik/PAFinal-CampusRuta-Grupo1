@@ -2,10 +2,10 @@ package pilacola;
 
 import datos.Ambiente;
 
-/** Solicitud de atención. La prioridad (1 alta, 2 media, 3 baja) solo se usa en el reporte. */
+
 public class Solicitud {
 
-    private final int numero;          // orden de llegada (sirve de desempate estable)
+    private final int numero;          
     private final String descripcion;
     private final int prioridad;
     private final Ambiente ambiente;
