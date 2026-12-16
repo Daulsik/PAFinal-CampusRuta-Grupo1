@@ -3,7 +3,7 @@ package pilacola;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Cola (FIFO) con nodos enlazados, con punteros al frente y al fin. */
+
 public class Cola<T> {
 
     private static class Nodo<T> {
