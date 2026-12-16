@@ -23,7 +23,7 @@ Evaluación Integral Final · Algoritmo y Estructura de Datos Basados en Intelig
 | Curso | Algoritmo y Estructura de Datos Basados en Inteligencia Artificial |
 | NRC | 4682 |
 | Docente | Wilder Julio Espinoza Bravo |
-| Sustentación | 15 de diciembre y sutentacion por video (15 minutos de exposición + 5 de preguntas) |
+| Sustentación | 15 de diciembre y sutentacion por video (+15 minutos de exposición ) |
 
 ## Contenido
 
