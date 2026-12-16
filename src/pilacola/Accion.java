@@ -1,24 +1,27 @@
 package pilacola;
 
+import datos.Ambiente;
+
 
 public class Accion {
 
-    public enum Tipo { AGREGAR, ELIMINAR }
+    public enum Tipo { AGREGAR_PARADA, ELIMINAR_PARADA }
 
     private final Tipo tipo;
-    private final String ambiente;
+    private final Ambiente ambiente;
 
-    public Accion(Tipo tipo, String ambiente) {
+    public Accion(Tipo tipo, Ambiente ambiente) {
         this.tipo = tipo;
         this.ambiente = ambiente;
     }
 
     public Tipo getTipo() { return tipo; }
 
-    public String getAmbiente() { return ambiente; }
+    public Ambiente getAmbiente() { return ambiente; }
 
     @Override
     public String toString() {
-        return tipo + " " + ambiente;
+        String verbo = (tipo == Tipo.AGREGAR_PARADA) ? "agregar parada" : "eliminar parada";
+        return verbo + " " + ambiente.getNombre();
     }
 }
